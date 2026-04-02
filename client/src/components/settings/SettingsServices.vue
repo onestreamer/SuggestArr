@@ -395,6 +395,15 @@
           {{ seerTesting ? 'Testing...' : (seerConnected ? 'Connected' : 'Test Connection') }}
         </button>
 
+        <!-- Disable auto-requests toggle -->
+        <div v-if="seerConnected" class="form-group" style="margin-top: 1rem;">
+          <label class="toggle-label">
+            <input type="checkbox" v-model="localConfig.DISABLE_SEER_REQUESTS" @change="onSeerConfigChange" />
+            <span class="toggle-text">Suggest only (do not send requests to Seerr)</span>
+          </label>
+          <small class="form-help">When enabled, recommendations are shown in SuggestArr but not automatically sent to Seerr. You can view and request them manually in Seerr.</small>
+        </div>
+
         <!-- User Auth & Download Profiles (collapsible advanced section) -->
         <div v-if="seerConnected" class="collapsible-section">
           <button class="collapsible-toggle" @click="seerAdvancedExpanded = !seerAdvancedExpanded">

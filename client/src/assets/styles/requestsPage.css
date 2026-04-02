@@ -1279,3 +1279,22 @@
     flex: 1;
   }
 }
+
+/* Seerr link on cards */
+.seerr-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.6rem;
+  background: rgba(99, 102, 241, 0.2);
+  color: #818cf8;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.seerr-link:hover {
+  background: rgba(99, 102, 241, 0.4);
+  color: #a5b4fc;
+}

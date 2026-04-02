@@ -319,9 +319,12 @@ class JellyfinHandler(BaseMediaHandler):
     async def _request_media_and_log(self, media_type, media, source_tmdb_obj, user, is_anime=False):
         """Helper method to request media and log the result."""
         self.logger.debug(f"Requesting media: {media} (anime={is_anime})")
-        if self.dry_run:
+        from api_service.config.config import get_config_value
+        disable_seer = get_config_value('DISABLE_SEER_REQUESTS')
+        if self.dry_run or disable_seer:
             title = media.get('title') or media.get('name') or 'Unknown'
-            self.logger.info(f"[DRY RUN] Would request {media_type}: {title}")
+            label = "[DRY RUN]" if self.dry_run else "[SUGGEST ONLY]"
+            self.logger.info(f"{label} Would request {media_type}: {title}")
             self.dry_run_items.append({
                 'tmdb_id': media.get('id'),
                 'media_type': media_type,

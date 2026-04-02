@@ -28,6 +28,7 @@ export function useConfigManager() {
       CRON_TIMES: '0 0 * * *',
       SUBPATH: '',
       DB_TYPE: 'sqlite',
+      DISABLE_SEER_REQUESTS: false,
       EXCLUDE_DOWNLOADED: true,
       EXCLUDE_REQUESTED: true,
       FILTER_MIN_RUNTIME: null,

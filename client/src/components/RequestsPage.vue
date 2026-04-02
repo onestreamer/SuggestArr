@@ -199,6 +199,14 @@
                             <i class="fas fa-clock"></i>
                             Requested {{ formatDate(request.requested_at) }}
                           </p>
+                          <a v-if="seerUrl && request.tmdb_id"
+                             :href="seerUrl + '/' + request.media_type + '/' + request.tmdb_id"
+                             target="_blank"
+                             class="seerr-link"
+                             @click.stop>
+                            <i class="fas fa-external-link-alt"></i>
+                            View in Seerr
+                          </a>
                         </div>
                         <i class="fas fa-chevron-right request-arrow"></i>
                       </div>
@@ -314,6 +322,15 @@
                     <i class="fas fa-arrow-left"></i>
                     <span>From: <strong>{{ request.source_title }}</strong></span>
                   </div>
+                  <!-- View in Seerr link -->
+                  <a v-if="seerUrl && request.tmdb_id"
+                     :href="seerUrl + '/' + request.media_type + '/' + request.tmdb_id"
+                     target="_blank"
+                     class="seerr-link"
+                     @click.stop>
+                    <i class="fas fa-external-link-alt"></i>
+                    View in Seerr
+                  </a>
                 </div>
               </div>
             </transition-group>
@@ -456,7 +473,15 @@
                           {{ request.user_name }}
                         </p>
                       </div>
-                      <button class="modal-request-btn">
+                      <a v-if="seerUrl && request.tmdb_id"
+                         :href="seerUrl + '/' + request.media_type + '/' + request.tmdb_id"
+                         target="_blank"
+                         class="modal-request-btn"
+                         @click.stop>
+                        <i class="fas fa-external-link-alt"></i>
+                        View in Seerr
+                      </a>
+                      <button v-else class="modal-request-btn">
                         <i class="fas fa-external-link-alt"></i>
                         Details
                       </button>
@@ -503,6 +528,7 @@ export default {
       defaultImages: ["/images/default1.jpg", "/images/default2.jpg", "/images/default3.jpg"],
       currentDefaultImageIndex: 0,
       config: {},
+      seerUrl: '',
       sources: [],
       viewMode: 'all-requests',
       searchQuery: "",
@@ -884,6 +910,9 @@ export default {
       try {
         const config = JSON.parse(savedConfig);
         this.config = config || {};
+        if (config.SEER_API_URL) {
+          this.seerUrl = config.SEER_API_URL.replace(/\/$/, '');
+        }
       } catch (e) {
         console.error('❌ Failed to parse saved config:', e);
       }

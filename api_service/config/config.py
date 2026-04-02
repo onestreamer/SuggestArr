@@ -194,6 +194,7 @@ def get_default_values():
         'DB_USER': lambda: None,
         'DB_PASSWORD': lambda: None,
         'DB_NAME': lambda: None,
+        'DISABLE_SEER_REQUESTS': lambda: False,
         'EXCLUDE_DOWNLOADED': lambda: True,
         'EXCLUDE_REQUESTED': lambda: True,
         'SETUP_COMPLETED': lambda: False,
